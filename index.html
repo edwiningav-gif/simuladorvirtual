@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Simulador de Admisión</title>
+<title>Simulador de Admisión · Pre Equinoccio</title>
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<meta name="theme-color" content="#0B1F4B">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
@@ -11,7 +13,7 @@
 /* Idea de diseño: hoja de examen con cuadernillo azul tinta; una pregunta por pantalla, hoja de respuestas arriba. */
 :root{
   --bg:#eef1f7; --card:#ffffff; --ink:#16203a; --muted:#5b6785; --line:#d5dbe9;
-  --accent:#1f47c7; --accent-ink:#ffffff; --accent-soft:#e4ebff;
+  --accent:#0B1F4B; --accent-ink:#ffffff; --accent-soft:#E6EAF4; --gold:#C8962E;
   --verbal:#7b3fb8; --abstracto:#c2540c; --numerico:#0e7a6e;
   --good:#17803d; --good-soft:#e2f5e9; --bad:#b4281f; --bad-soft:#fde8e6; --warn:#b45309;
   --paper:#ffffff;
@@ -48,6 +50,21 @@ button{font:inherit;color:inherit;cursor:pointer}
 .brand{display:flex;align-items:center;gap:10px;padding:6px 0 18px;font-weight:700;letter-spacing:.01em}
 .brand .mark{width:30px;height:30px;border-radius:8px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:800;font-size:15px}
 .brand small{display:block;font-weight:500;color:var(--muted);font-size:12px;letter-spacing:.02em}
+.brand .logo{height:64px;width:auto;background:#fff;border-radius:10px;padding:4px 8px;flex:none}
+.brand .ttl{font-size:16px;border-left:3px solid var(--gold);padding-left:12px}
+.hero-top{display:flex;gap:20px;align-items:flex-start;justify-content:space-between}
+.mt-say{display:flex;align-items:flex-end;gap:10px;flex:none;max-width:330px}
+.mt-say img{width:118px;height:auto;border-radius:12px;background:#fff;flex:none}
+.mt-bubble{position:relative;background:#0B1F4B;color:#fff;border-radius:14px;padding:12px 14px;font-size:14.5px;line-height:1.45;margin-bottom:26px}
+.mt-bubble b{display:block;color:var(--gold);margin-bottom:2px}
+.mt-bubble::before{content:'';position:absolute;left:-8px;bottom:20px;border:9px solid transparent;border-right-color:#0B1F4B;border-left:0}
+.mt-res{display:flex;align-items:center;gap:14px;margin-left:auto;max-width:320px;background:#0B1F4B;color:#fff;border-radius:14px;padding:12px 14px}
+.mt-res img{width:86px;height:auto;border-radius:10px;background:#fff;flex:none}
+.mt-res p{margin:0!important;color:#E3E8F5!important;font-size:14.5px}
+.mt-res b{color:var(--gold)}
+.foot-eq{text-align:center;color:var(--muted);font-size:13px;margin-top:28px}
+.foot-eq b{color:var(--ink)}
+@media (max-width:700px){.hero-top{flex-direction:column}.mt-say{max-width:none}.mt-res{margin-left:0;max-width:none;width:100%}.brand .logo{height:52px}.brand .ttl{font-size:14px}}
 
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
 .btn{border:1.5px solid var(--line);background:var(--card);border-radius:10px;padding:11px 18px;font-weight:600;min-height:44px}
@@ -163,13 +180,17 @@ button{font:inherit;color:inherit;cursor:pointer}
 </head>
 <body>
 <div class="wrap">
-  <header class="brand"><span class="mark" aria-hidden="true">A</span><span>Simulador de Admisión<small>Aptitud académica · práctica estilo prueba de ingreso</small></span></header>
+  <header class="brand"><img src="assets/logo.png" alt="Preuniversitario Equinoccio" class="logo"><span class="ttl">Simulador rápido de admisión<small>Aptitud académica · práctica estilo prueba de ingreso</small></span></header>
 
   <!-- INICIO -->
   <main id="s-start">
     <section class="card hero">
+      <div class="hero-top"><div>
       <h1>Prueba de aptitud para ingresar a la universidad</h1>
       <p class="lead">Cada intento reúne 5 ejercicios de dificultad media-alta tomados al azar de un banco de 50. Practica las tres áreas que suelen evaluar las pruebas de admisión y revisa la explicación de cada respuesta.</p>
+      </div>
+      <div class="mt-say"><img src="assets/matty.jpg" alt="Matty, mascota del Pre Equinoccio"><div class="mt-bubble"><b>¡Hola! Soy Matty.</b>Cinco ejercicios, diez minutos. Lee con calma y confía en tu razonamiento.</div></div>
+      </div>
       <div class="areas" id="areas"></div>
       <ul class="facts">
         <li><b>5</b> ejercicios por intento</li>
@@ -202,6 +223,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 
   <!-- RESULTADO -->
   <main id="s-result" class="hidden"></main>
+  <p class="foot-eq"><b>Preuniversitario Equinoccio</b> · Juntos, aseguremos tu futuro</p>
 </div>
 <div class="overlay hidden" id="confirm" role="alertdialog" aria-modal="true" aria-labelledby="c-title">
   <div class="modal">
@@ -725,7 +747,8 @@ function finish(){
   }).join('');
   $('#s-result').innerHTML=
     '<section class="card"><div class="score-row"><div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" fill="none" stroke="var(--line)" stroke-width="12"/><circle cx="60" cy="60" r="54" fill="none" stroke="var(--accent)" stroke-width="12" stroke-linecap="round" stroke-dasharray="'+C.toFixed(1)+'" stroke-dashoffset="'+off.toFixed(1)+'"/></svg><div class="t"><span>'+score+' / '+S.items.length+'<small>aciertos</small></span></div></div>'+
-    '<div><h2>'+lvl+'</h2><p>'+msg+'</p><p>Puntaje referencial: <b>'+score*200+' / 1000</b>'+(S.timed?'':' · intento sin límite de tiempo')+'</p></div></div>'+
+    '<div><h2>'+lvl+'</h2><p>Puntaje referencial: <b>'+score*200+' / 1000</b>'+(S.timed?'':' · intento sin límite de tiempo')+'</p></div>'+
+    '<div class="mt-res"><img src="assets/matty.jpg" alt="Matty"><p><b>Matty dice:</b> '+msg+'</p></div></div>'+
     '<div class="bars">'+bars+'</div>'+
     '<div class="res-actions"><button class="btn primary" type="button" id="btn-again">Nuevo intento con otros ejercicios</button><button class="btn" type="button" id="btn-home">Volver al inicio</button></div></section>'+
     '<section class="review"><h2>Revisión del intento '+S.n+'</h2>'+rev+'</section>';
